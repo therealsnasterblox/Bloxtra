@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Bloxtra",
+  "version": "0.6.0",
+  "description": "Bloxtra: extra info and tools for the Roblox website.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": [
+    "https://ipwho.is/*",
+    "https://economy.roblox.com/*",
+    "https://games.roblox.com/*",
+    "https://presence.roblox.com/*",
+    "https://users.roblox.com/*"
+  ],
+  "icons": { "128": "icon128.png" },
+  "background": { "scripts": ["theme-data.js", "settings.js", "background.js"] },
+  "browser_specific_settings": {
+    "gecko": { "id": "bloxtra@example.local", "strict_min_version": "121.0" }
+  },
+  "action": {
+    "default_title": "Bloxtra",
+    "default_popup": "popup.html",
+    "default_icon": { "128": "icon128.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["https://www.roblox.com/*"],
+      "js": ["theme-data.js", "settings.js", "themes.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.roblox.com/*"],
+      "js": [
+        "common.js",
+        "launcher.js",
+        "game.js",
+        "item.js",
+        "profile.js",
+        "friends.js",
+        "group.js",
+        "trades.js",
+        "pins.js",
+        "qol.js",
+        "main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

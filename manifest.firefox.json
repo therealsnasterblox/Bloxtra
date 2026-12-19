@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Bloxtra",
-  "version": "0.6.0",
-  "description": "Bloxtra: extra info and tools for the Roblox website.",
-  "permissions": ["storage", "alarms", "notifications"],
+  "version": "0.7.0",
+  "description": "Bloxtra: a launcher hub with extra info and tools for the Roblox website.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
   "host_permissions": [
     "https://ipwho.is/*",
     "https://economy.roblox.com/*",
@@ -11,37 +15,78 @@
     "https://presence.roblox.com/*",
     "https://users.roblox.com/*"
   ],
-  "icons": { "128": "icon128.png" },
-  "background": { "scripts": ["theme-data.js", "settings.js", "background.js"] },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "background": {
+    "scripts": [
+      "core/theme-data.js",
+      "core/settings.js",
+      "background.js"
+    ]
+  },
   "browser_specific_settings": {
-    "gecko": { "id": "bloxtra@example.local", "strict_min_version": "121.0" }
+    "gecko": {
+      "id": "bloxtra@example.local",
+      "strict_min_version": "121.0"
+    }
   },
   "action": {
-    "default_title": "Bloxtra",
-    "default_popup": "popup.html",
-    "default_icon": { "128": "icon128.png" }
+    "default_title": "Bloxtra launcher",
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "128": "icon128.png"
+    }
   },
-  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "options_ui": {
+    "page": "pages/launcher.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "css/tokens.css",
+        "css/base.css",
+        "css/dock.css",
+        "icon128.png"
+      ],
+      "matches": [
+        "https://www.roblox.com/*"
+      ]
+    }
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.roblox.com/*"],
-      "js": ["theme-data.js", "settings.js", "themes.js"],
+      "matches": [
+        "https://www.roblox.com/*"
+      ],
+      "css": [
+        "css/tokens.css",
+        "css/panels.css"
+      ],
+      "js": [
+        "core/theme-data.js",
+        "core/settings.js",
+        "core/themes.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["https://www.roblox.com/*"],
+      "matches": [
+        "https://www.roblox.com/*"
+      ],
       "js": [
-        "common.js",
-        "launcher.js",
-        "game.js",
-        "item.js",
-        "profile.js",
-        "friends.js",
-        "group.js",
-        "trades.js",
-        "pins.js",
-        "qol.js",
-        "main.js"
+        "core/common.js",
+        "content/dock.js",
+        "content/game.js",
+        "content/item.js",
+        "content/profile.js",
+        "content/friends.js",
+        "content/group.js",
+        "content/trades.js",
+        "content/pins.js",
+        "content/qol.js",
+        "content/main.js"
       ],
       "run_at": "document_idle"
     }

@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Creator dashboard (pages/dashboard.html)
+   Needs tokens.css, base.css and panels.css (for the shared row/chart pieces).
+   ========================================================================== */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+.page h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.dash-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 18px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--bx-border);
+  border-radius: var(--bx-radius);
+  background: var(--bx-surface);
+}
+.dash-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dash-field .input {
+  width: 170px;
+}
+.dash-totals {
+  margin-left: auto;
+  color: var(--bx-muted);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 14px;
+}
+.game-card {
+  padding: 16px 18px;
+  border: 1px solid var(--bx-border);
+  border-radius: var(--bx-radius);
+  background: var(--bx-surface);
+  transition: border-color var(--bx-ease);
+}
+.game-card:hover {
+  border-color: var(--bx-border-strong);
+}
+.game-card h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+/* The shared row/chart helpers come from panels.css; give them page-sized text here. */
+.game-card .bx-btn {
+  margin: 10px 8px 0 0;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.game-card .bx-note {
+  font-size: 12px;
+}

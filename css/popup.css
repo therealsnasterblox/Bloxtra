@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Toolbar popup (pages/popup.html): a compact version of the launcher.
+   Needs tokens.css and base.css loaded first.
+   ========================================================================== */
+body {
+  width: 340px;
+  padding: 14px;
+}
+
+/* Header */
+.pop-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pop-head img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.pop-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.pop-sub {
+  color: var(--bx-muted);
+  font-size: 12px;
+}
+.pop-head .pill {
+  margin-left: auto;
+}
+
+/* Primary action */
+.pop-open {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px;
+}
+
+/* Section titles */
+.pop-section {
+  margin: 14px 0 6px;
+  color: var(--bx-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Quick toggles */
+.pop-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  margin: 0 -10px;
+  border-radius: var(--bx-radius-xs);
+  cursor: pointer;
+  transition: background var(--bx-ease);
+}
+.pop-toggle:hover {
+  background: var(--bx-surface-2);
+}
+
+/* Quick links */
+.pop-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pop-links .btn {
+  justify-content: flex-start;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+/* Pins and recent (collapsible) */
+.pop-details {
+  margin-top: 10px;
+  border: 1px solid var(--bx-border);
+  border-radius: var(--bx-radius-sm);
+  background: var(--bx-surface);
+}
+.pop-details summary {
+  padding: 8px 12px;
+  color: var(--bx-muted);
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.pop-details summary::-webkit-details-marker {
+  display: none;
+}
+.pop-details summary::after {
+  content: "▸";
+  float: right;
+  transition: transform var(--bx-ease);
+}
+.pop-details[open] summary::after {
+  transform: rotate(90deg);
+}
+.pop-details[open] summary {
+  color: var(--bx-text);
+}
+.pop-list {
+  max-height: 140px;
+  padding: 0 12px 8px;
+  overflow-y: auto;
+}
+.pop-list a {
+  display: block;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--bx-border);
+  color: var(--bx-text);
+}
+.pop-list a:last-child {
+  border-bottom: 0;
+}
+.pop-list small {
+  color: var(--bx-muted);
+}
+.pop-empty {
+  padding: 6px 12px 10px;
+  color: var(--bx-muted);
+  font-size: 12px;
+}

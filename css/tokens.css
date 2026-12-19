@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Bloxtra design tokens
+   Change a color, size or font here and every Bloxtra screen follows:
+   the launcher, the popup, the dashboard, the dock and the in-page panels.
+   ========================================================================== */
+:root {
+  /* Surfaces (darkest to lightest) */
+  --bx-bg: #0d0f14;
+  --bx-surface: #151820;
+  --bx-surface-2: #1c202a;
+  --bx-surface-3: #252a38;
+
+  /* Borders */
+  --bx-border: #262c3a;
+  --bx-border-strong: #343c4f;
+
+  /* Text */
+  --bx-text: #eceff6;
+  --bx-muted: #8c95aa;
+
+  /* Accent: the launcher sets this from your "Accent color" setting */
+  --bx-accent: #4f7cff;
+  --bx-accent-ink: #ffffff;
+
+  /* Status colors */
+  --bx-ok: #38d39f;
+  --bx-warn: #ffb347;
+  --bx-danger: #ff5c6c;
+
+  /* Shape and spacing */
+  --bx-radius: 12px;
+  --bx-radius-sm: 8px;
+  --bx-radius-xs: 6px;
+  --bx-gap: 12px;
+
+  /* Type */
+  --bx-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --bx-mono: Consolas, "Courier New", monospace;
+
+  /* Effects */
+  --bx-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --bx-ease: 140ms ease;
+}

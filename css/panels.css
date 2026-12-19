@@ -1,0 +1,186 @@
+/* ==========================================================================
+   In-page panels (the boxes Bloxtra adds to game, item, profile... pages)
+   Every class starts with "bx-" so nothing here can clash with Roblox's CSS.
+   Colors and sizes come from tokens.css.
+   ========================================================================== */
+
+/* ---------- Panel shell ---------- */
+.bx-panel {
+  position: fixed;
+  z-index: 99999;
+  box-sizing: border-box;
+  width: var(--bx-panel-width, 280px);
+  max-width: 90vw;
+  color: var(--bx-text);
+  background: rgba(21, 24, 32, var(--bx-panel-alpha, 0.96));
+  border: 1px solid var(--bx-border-strong);
+  border-radius: var(--bx-radius);
+  box-shadow: var(--bx-shadow);
+  font: 13px/1.5 var(--bx-font);
+  text-align: left;
+}
+.bx-panel *,
+.bx-panel *::before,
+.bx-panel *::after {
+  box-sizing: border-box;
+}
+
+.bx-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid var(--bx-border);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.bx-panel-brand {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--bx-muted);
+}
+.bx-panel-body {
+  max-height: 60vh;
+  padding: 8px 14px 12px;
+  overflow-y: auto;
+}
+
+/* ---------- Buttons and inputs ---------- */
+.bx-icon-btn {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--bx-radius-xs);
+  background: transparent;
+  color: var(--bx-muted);
+  font: 15px/1 var(--bx-font);
+  cursor: pointer;
+  transition: background var(--bx-ease), color var(--bx-ease);
+}
+.bx-icon-btn:hover {
+  background: var(--bx-surface-3);
+  color: var(--bx-text);
+}
+
+.bx-btn {
+  margin: 6px 6px 0 0;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--bx-radius-xs);
+  background: var(--bx-accent);
+  color: var(--bx-accent-ink);
+  font: 600 12px/1.4 var(--bx-font);
+  cursor: pointer;
+  transition: filter var(--bx-ease), transform var(--bx-ease);
+}
+.bx-btn:hover {
+  filter: brightness(1.14);
+}
+.bx-btn:active {
+  transform: translateY(1px);
+}
+.bx-btn:focus-visible,
+.bx-icon-btn:focus-visible,
+.bx-input:focus-visible,
+.bx-select:focus-visible {
+  outline: 2px solid var(--bx-accent);
+  outline-offset: 1px;
+}
+
+.bx-input,
+.bx-select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--bx-border-strong);
+  border-radius: var(--bx-radius-xs);
+  background: var(--bx-bg);
+  color: var(--bx-text);
+  font: 12px/1.4 var(--bx-font);
+}
+.bx-input::placeholder {
+  color: var(--bx-muted);
+}
+
+/* ---------- Text pieces ---------- */
+.bx-row-label {
+  color: var(--bx-muted);
+}
+.bx-note {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--bx-muted);
+}
+.bx-status {
+  min-height: 16px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--bx-muted);
+}
+.bx-heading {
+  margin: 8px 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--bx-muted);
+}
+.bx-link {
+  color: inherit;
+  text-decoration: none;
+}
+.bx-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Layout helpers ---------- */
+.bx-list-row {
+  padding: 6px 0;
+  border-top: 1px solid var(--bx-border);
+}
+.bx-section {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--bx-border);
+}
+.bx-gap {
+  margin-top: 8px;
+}
+
+/* ---------- Small modifiers ---------- */
+.bx-dim {
+  opacity: 0.85;
+}
+.bx-muted {
+  opacity: 0.6;
+}
+.bx-faded {
+  opacity: 0.5;
+}
+.bx-strong {
+  font-weight: 700;
+}
+.bx-bad {
+  color: var(--bx-danger);
+}
+.bx-hidden {
+  display: none;
+}
+/* Used to hide sponsored tiles on Roblox pages (needs !important to win). */
+.bx-hide {
+  display: none !important;
+}
+
+/* ---------- Charts ---------- */
+.bx-chart {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.bx-chart-line {
+  fill: none;
+  stroke: var(--bx-accent);
+  stroke-width: 2;
+}

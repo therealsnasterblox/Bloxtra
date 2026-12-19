@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloxtra</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+  <header class="pop-head">
+    <img src="../icon128.png" alt="">
+    <div>
+      <div class="pop-title">Bloxtra</div>
+      <div class="pop-sub" id="popSub">Launcher</div>
+    </div>
+    <span class="pill" id="popAlerts"></span>
+  </header>
+
+  <button class="btn btn--primary pop-open" id="openHub">Open launcher</button>
+
+  <div class="pop-section">Quick toggles</div>
+  <div id="toggles"></div>
+
+  <div class="pop-section">Go to</div>
+  <div class="pop-links" id="links"></div>
+
+  <details class="pop-details">
+    <summary>Pinned games</summary>
+    <div class="pop-list" id="pinnedGames"></div>
+  </details>
+  <details class="pop-details">
+    <summary>Pinned friends</summary>
+    <div class="pop-list" id="pinnedFriends"></div>
+  </details>
+  <details class="pop-details">
+    <summary>Recently viewed</summary>
+    <div class="pop-list" id="recent"></div>
+  </details>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../core/theme-data.js"></script>
+  <script src="../core/settings.js"></script>
+  <script src="../core/common.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

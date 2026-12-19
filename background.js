@@ -1,5 +1,5 @@
 // Chrome and Edge load the helper files with importScripts; Firefox lists them in the manifest.
-if (typeof importScripts === "function") importScripts("theme-data.js", "settings.js");
+if (typeof importScripts === "function") importScripts("core/theme-data.js", "core/settings.js");
 
 // ---------- CONFIG ----------
 const BG = {
@@ -26,10 +26,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   const fail = (err) => sendResponse({ error: String(err.message || err) });
 
   switch (msg.type) {
-    case "openSettings":
-      chrome.runtime.openOptionsPage();
-      sendResponse({ ok: true });
-      return;
+    case "openSettings": // (older name, same as openHub)
+    case "openHub":
+      openExtPage("pages/launcher.html", cleanHash(msg.hash)).then(() => sendResponse({ ok: true })).catch(fail);
+      return true;
+    case "openDashboard":
+      openExtPage("pages/dashboard.html", "").then(() => sendResponse({ ok: true })).catch(fail);
+      return true;
+    case "status":
+      chrome.alarms
+        .getAll()
+        .then((alarms) => sendResponse({ alarms: alarms.map((a) => ({ name: a.name, scheduledTime: a.scheduledTime })) }))
+        .catch(fail);
+      return true;
     case "geo":
       lookupGeo(msg.ip).then(sendResponse).catch(fail);
       return true; // keeps the channel open for the async answer
@@ -41,6 +50,28 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return true;
   }
 });
+
+// ---------- OPENING BLOXTRA'S OWN PAGES ----------
+// Only "#word" hashes are accepted, e.g. "#features".
+function cleanHash(h) {
+  return typeof h === "string" && /^#[a-z]{1,20}$/.test(h) ? h : "";
+}
+
+// Focuses the page if it is already open, otherwise opens it in a new tab.
+async function openExtPage(path, hash) {
+  const base = chrome.runtime.getURL(path);
+  try {
+    const open = await chrome.tabs.query({ url: `${base}*` });
+    if (open.length) {
+      await chrome.tabs.update(open[0].id, { url: base + hash, active: true });
+      await chrome.windows.update(open[0].windowId, { focused: true });
+      return;
+    }
+  } catch (err) {
+    /* fall back to a new tab */
+  }
+  await chrome.tabs.create({ url: base + hash });
+}
 
 // ---------- LOCATION LOOKUP ----------
 // ip is an address, or "self" for the location of the person using the extension.
@@ -86,13 +117,19 @@ const ALARM_SETTINGS = [
   "watchIntervalMin", "historyIntervalMin", "friendAlerts", "friendAlertGames",
   "friendAlertIntervalMin", "dealFinder", "dealIntervalMin",
 ];
-chrome.runtime.onInstalled.addListener(ensureAlarms);
+chrome.runtime.onInstalled.addListener((details) => {
+  ensureAlarms();
+  if (details.reason === "install") openExtPage("pages/launcher.html", "#home").catch(() => {}); // welcome
+});
 chrome.runtime.onStartup.addListener(ensureAlarms);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync" && ALARM_SETTINGS.some((k) => k in changes)) ensureAlarms();
 });
 chrome.alarms.onAlarm.addListener((alarm) => {
-  const log = (e) => console.error(BG.tag, e);
+  const log = (e) => {
+    console.error(BG.tag, e);
+    bxLogError(`background: ${alarm.name}`, e);
+  };
   if (alarm.name === "bx-watchlist") checkWatchlist().catch(log);
   if (alarm.name === "bx-history") recordHistory().catch(log);
   if (alarm.name === "bx-friends") checkFriends().catch(log);

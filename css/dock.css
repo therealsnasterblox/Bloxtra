@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Floating dock on Roblox pages (content/dock.js)
+   Lives inside a Shadow DOM, so Roblox's own CSS cannot touch it.
+   Needs tokens.css and base.css loaded first (the script links them).
+   ========================================================================== */
+:host {
+  all: initial;
+}
+
+.dock {
+  position: fixed;
+  bottom: 18px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column-reverse; /* the button stays in the corner; the sheet opens above it */
+  gap: 10px;
+  font: 13px/1.5 var(--bx-font);
+  color: var(--bx-text);
+}
+.dock--left {
+  left: 18px;
+  align-items: flex-start;
+}
+.dock--right {
+  right: 18px;
+  align-items: flex-end;
+}
+
+/* Round launcher button */
+.fab {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--bx-border-strong);
+  border-radius: 50%;
+  background: var(--bx-surface);
+  box-shadow: var(--bx-shadow);
+  cursor: pointer;
+  transition: transform var(--bx-ease), border-color var(--bx-ease);
+}
+.fab:hover {
+  border-color: var(--bx-accent);
+  transform: scale(1.06);
+}
+.fab:active {
+  transform: scale(0.97);
+}
+.fab img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+/* Sheet that opens above the button */
+.sheet {
+  width: 320px;
+  max-width: calc(100vw - 36px);
+  overflow: hidden;
+  border: 1px solid var(--bx-border-strong);
+  border-radius: var(--bx-radius);
+  background: var(--bx-surface);
+  box-shadow: var(--bx-shadow);
+}
+.sheet[hidden] {
+  display: none;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+  border-bottom: 1px solid var(--bx-border);
+}
+.sheet-title {
+  font-weight: 800;
+}
+.sheet-ver {
+  color: var(--bx-muted);
+  font-size: 12px;
+}
+.sheet-head .btn {
+  margin-left: auto;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px 0;
+  border-bottom: 1px solid var(--bx-border);
+}
+.tab {
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--bx-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--bx-ease), border-color var(--bx-ease);
+}
+.tab:hover {
+  color: var(--bx-text);
+}
+.tab.active {
+  border-bottom-color: var(--bx-accent);
+  color: var(--bx-text);
+}
+
+/* Panes */
+.pane {
+  max-height: min(440px, 60vh);
+  padding: 8px 14px 14px;
+  overflow-y: auto;
+}
+.pane[hidden] {
+  display: none;
+}
+.dock-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px;
+  margin: 0 -8px;
+  border-radius: var(--bx-radius-xs);
+  cursor: pointer;
+  transition: background var(--bx-ease);
+}
+.dock-toggle:hover {
+  background: var(--bx-surface-2);
+}
+.dock-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 6px;
+}
+.dock-links .btn {
+  justify-content: flex-start;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.span-all {
+  grid-column: 1 / -1;
+}
+.dock-heading {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: var(--bx-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.dock-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bx-border);
+}
+.dock-stat:last-child {
+  border-bottom: 0;
+}
+.dock-stat span:first-child {
+  color: var(--bx-muted);
+}
